@@ -62,13 +62,10 @@ method with its limits stated, rather than as business insight.
 | File | What it is |
 |---|---|
 | `Retail_Sales_Analysis.ipynb` | The analysis. 13 sections, each ending in a conclusion. |
-| `Retail_Sales_Analysis.py` | The same thing as a script (jupytext percent format). |
-| `Retail_Sales_Analysis.pdf` | Read-only version with all charts and conclusions. |
+| `Retail_Sales_Analysis.pptx` | Read-only version with all charts and conclusions. |
 | `Retail_Sales_Analysis.sql` | MySQL companion, organised in the same 11 sections. |
-| `Retail_Sales_load_data.sql` | Creates the schema and loads the data. No configuration needed. |
-| `CONCEPTS.md` | Plain-language explanation of every method used. |
-| `data/` | Source CSVs and the three tables the notebook writes. |
-
+| `Original Dataset/` | Source CSVs |
+| `Derived Dataset/` | The three tables the notebook writes. |
 ---
 
 ## Data
