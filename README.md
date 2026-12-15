@@ -141,10 +141,6 @@ than retention. Four censoring diagnostics run before the triangle is read.
 
 ---
 
-Full method notes, in plain language, are in [`CONCEPTS.md`](CONCEPTS.md).
-
----
-
 ## Limitations
 
 Stated up front rather than left to be found.
@@ -168,22 +164,6 @@ Stated up front rather than left to be found.
 - **No causal claims are supported.** Segment membership is derived from the
   same purchase behaviour it is then used to describe.
 - **No currency is given** in the source data.
-
----
-
-## Running it
-
-**Python.** Set `DATA_DIR` in the first cell and run top to bottom. Needs
-pandas, numpy, scikit-learn, scipy, matplotlib, seaborn. The last cell writes
-the three CSVs the SQL stage reads.
-
-In the `.py` version, `SHOW_CHARTS = False` runs the numbers without opening the
-plot windows.
-
-**SQL.** Run `Retail_Sales_load_data.sql` first — File → Open SQL Script, then
-Execute All. It creates the schema, builds the table and inserts all 124,969
-rows with no server configuration. Then open `Retail_Sales_Analysis.sql` and
-start at Section 1.
 
 ---
 
