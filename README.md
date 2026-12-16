@@ -14,7 +14,6 @@ Python (pandas, scikit-learn, matplotlib, seaborn) and MySQL.
 - [Data](#data)
 - [Method](#method)
 - [Limitations](#limitations)
-- [Running it](#running-it)
 - [Contact](#contact)
 
 ---
@@ -31,8 +30,8 @@ contact cost.
 purchases fall within 99 days, which looks like a trigger until the distribution
 is tested. The gaps are near-exponential and the hazard never rises with
 silence: the chance of no purchase in the next 30 days is 0.658 for a customer
-who just bought, 0.664 at 90 silent days and 0.674 at 150. Segments differ in rate (P0 55 days,
-P1 73, P2 104) but not in shape.
+who just bought, 0.664 at 90 silent days and 0.674 at 150. Segments differ in
+rate (P0 55 days, P1 73, P2 104) but not in shape.
 
 **There is no seasonality, no trend and no volatility.** Raw monthly revenue
 looks choppy. Divided by the number of days each month actually covers, it is
@@ -50,10 +49,11 @@ multi-year extract from a longer customer history would show.
 **The dataset also appears to be generated.** That is a separate claim and it
 rests on the flatness rather than on the cohort work: revenue per day constant
 to 2.3% across 47 months, average basket moving half a percent over five years,
-transaction amounts near-uniform between 40 and 100 with no right tail, and only
-38 customers in 6,884 lapsing before 2014. A real base gains and loses customers
-and drifts in basket size. The analysis is written up as a demonstration of
-method with its limits stated, rather than as business insight.
+transaction amounts bounded at 10 and 105 with an even density from 40 to 80, a
+lower plateau up to the ceiling and no right tail, and only 38 customers in
+6,884 lapsing before 2014. A real base gains and loses customers and drifts in
+basket size. The analysis is written up as a demonstration of method with its
+limits stated, rather than as business insight.
 
 ---
 
@@ -61,11 +61,12 @@ method with its limits stated, rather than as business insight.
 
 | File | What it is |
 |---|---|
-| `Retail_Sales_Analysis.ipynb` | The analysis. 13 sections, each ending in a conclusion. |
+| `Retail_Sales_Analysis.ipynb` | The analysis, each section ending in a conclusion. |
 | `Retail_Sales_Analysis.pptx` | Read-only version with all charts and conclusions. |
-| `Retail_Sales_Analysis.sql` | MySQL companion, organised in the same 11 sections. |
+| `Retail_Sales_Analysis.sql` | MySQL companion, covering the same ground in its own numbering. |
 | `Original Dataset/` | Source CSVs |
 | `Derived Dataset/` | The three tables the notebook writes. |
+
 ---
 
 ## Data
@@ -100,11 +101,12 @@ times in any average or test.
 
 **Segmentation.** K-means on standardised purchase count and total spend,
 fitted on customers. Validated rather than asserted: silhouette falls
-monotonically from k=2 (0.541) to k=7 (0.398), the two features correlate at
-0.93, the first principal component holds 96.7% of the variance, and against
-uniform noise over the same range the real data scores only 0.46–0.54 versus
-0.38–0.41. There are no natural clusters — the customers lie on a line. k=3 is
-kept as a usable banding and the limitation is stated.
+monotonically from 0.541 at k=2 to 0.398 at k=7 with no peak, the two features
+correlate at 0.93, and the first principal component holds 96.7% of the
+variance. Against uniform noise over the same range, which scores 0.365 to
+0.406, the real data stays above the whole noise range from k=2 to k=6 and falls
+inside it at k=7. There are no natural clusters — the customers lie on a line.
+k=3 is kept as a usable banding and the limitation is stated.
 
 | Segment | Customers | % of base | Purchases | Basket | Total spend | % of revenue |
 |---|---|---|---|---|---|---|
